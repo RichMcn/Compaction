@@ -14,7 +14,7 @@ omega=(alpha/4)^(1/4)/delta;
 A= -beta*(Pcal+Lcal)/alpha;
 C =- beta*Pcal/alpha;
 B=A+beta*Lcal/(omega*alpha);
-D = C+beta*Lcal/(alpha*omega);
+D = C-beta*Lcal/(alpha*omega);
 
 %Profile
 Chi= exp(-omega*z).*(A*cos(omega*z)+B*sin(omega*z)) +exp(-omega*(1-z)).*(C*cos(omega*(1-z))+D*sin(omega*(1-z))) +beta*(Pcal+Lcal*(1-z))/alpha;

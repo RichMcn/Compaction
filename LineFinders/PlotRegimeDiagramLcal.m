@@ -16,7 +16,7 @@ loglog(Scal(Scal>max(CompStrainCurve)),PlateauBottoms(1,(Scal>max(CompStrainCurv
 loglog(PlateauTops(1,:),Lcal,'Color', vermillion, 'LineWidth', 2)
 loglog(Scal(Scal>10^2),PlateauBottoms(2:3,Scal>10^2),'k', 'LineWidth', 1)
 loglog(PlateauTops(2:3,Lcal>1),Lcal(Lcal>1),'k', 'LineWidth', 1)
-loglog(Scal,compactioncurve,'k-.','LineWidth', 1.5)
+%loglog(Scal,compactioncurve,'k-.','LineWidth', 1.5)
 loglog([10^(3),10^(4)],[10^(-2),10^(-2)],'Color', green, 'LineWidth', 2)
 xlim([Scal(1),Scal(end)])
 ylim([Lcal(1),Lcal(end)])

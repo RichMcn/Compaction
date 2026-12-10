@@ -5,9 +5,9 @@
 %Enter the model parameters to plot the deformation figure for that
 %combination
 Phi=0.05;
-Pcal=1;
-Lcal=1;
-Scal=10;
+Pcal=0;
+Lcal=800;
+Scal=10^4;
 Tcal=10^(-4);
 
 %Plotting parameters

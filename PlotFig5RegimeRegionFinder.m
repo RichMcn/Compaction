@@ -17,19 +17,20 @@
 %   Figure showing the regime curves
 
 addpath('LineFinders')
+addpath('Solvers')
 
 % Parameter sweep sizes
-lengthpressuresweep = 12000;
-lengthmaterialparamsweep = 12001;
+lengthpressuresweep = 20000;
+lengthmaterialparamsweep = 20001;
 
 % Porosity
 Phi = 0.05;
 
 % Define parameter spaces (only one of each pair should be vectors)
-Pcal = logspace(-5, 6, lengthpressuresweep) ;   % Pressure
-Lcal = 0;   % Gravity parameter 
+Pcal = logspace(-5, 6, lengthpressuresweep);    % Pressure
+Lcal =  0; % Gravity parameter 
 Scal = logspace(-2, 7, lengthmaterialparamsweep);  % Flexural rigidity cleqr q
-Tcal = 1e-07; % Membrane tension
+Tcal = 1e-04; % Membrane tension
 
 % Strain limits for large strain detection curves
 strainlimits = [ 0.01, 0.025, 0.05, 0.1,0.2];
@@ -52,14 +53,14 @@ DarcyCurve = LineFinderDarcyBackwards(Scal, Tcal, Pcal, Lcal, Phi);
 for i = 1:length(Plateautols)
     % Bottom-up search for plateau transition line
     pressurecurve = LineFinderPlateauNewtBottom(Scal, Tcal, Pcal, Lcal, Phi, Plateautols(i));
-    
+
     % Top-down vertical search for plateau transition line
     MaterialParamCurve = LineFinderPlateauNewtTopVert(Scal, Tcal, Pcal, Lcal, Phi, Plateautols(i));
-    
+
     % Store results
-   PlateauBottoms(i, :) = pressurecurve;
+    PlateauBottoms(i, :) = pressurecurve;
     PlateauTops(i, :) = MaterialParamCurve;
-    
+
     % Clear temporary variables for memory management
     clear pressurecurve MaterialParamCurve
 end
@@ -74,9 +75,8 @@ end
 %Finds the curve, below which (below in terms of Scal) the contact condition fails
 [CompStrainCurve] = LineFinderCompStr(Scal, Tcal, Pcal, Lcal, Phi);
 
-%Finds the curve, northwest of which the porosity somewhere rises above the
-%initial porosity
-[compactioncurve]=LineFinderMaxphi(Scal,Tcal,Pcal,Lcal,Phi);
+%Finds the curve, northwest of which, tensile stresses appear
+[compactioncurve]=LineFinderCompressionTest(Scal,Tcal,Pcal,Lcal,Phi);
 
 %If we are sweeping over Pcal, finds vertical curves which separate sub and
 %super-Darcy. Also plots the solution

@@ -53,7 +53,7 @@ h = xlabel('$\mathcal{P}/\mathcal{S}$','interpreter','latex');
 set(h, 'Units', 'normalized');              % Use normalized units for positioning
 set(h, 'Position', [0.5, 1.15, 0])
 text(1.5*10^(-8),2*10^(-4),"(b)", 'fontsize', 16) 
-ylabel('Q_{z0}')
+ylabel('Q_{0}')
 xlim([10^(-7),2*10^(-1)])
 ylim([0.3*10^(-4),2*10^(-4)])
 set(gca, 'fontsize', 16)
@@ -73,7 +73,7 @@ loglog([nan,nan],[nan,nan],'k:', 'LineWidth', 1.5)
 
 
 figure(1)
-
+Lcal = logspace(-3,5,1000);
 %Plots comparison curves
 for i=1:length(Scal)
 
@@ -91,7 +91,7 @@ text(1.8*10^(-1),0.2*10^(-4),"(c)", 'fontsize', 16)
 h = xlabel('$\mathcal{W}$','interpreter','latex');
 set(h, 'Units', 'normalized');              % Use normalized units for positioning
 set(h, 'Position', [0.5, 0.000000, 0])
-ylabel('Q_{z0}')
+ylabel('Q_{0}')
 ylim([0.2*10^(-4),0.2*10^(-3)])
 xlim([10^(-1),10^5])
 set(gca, 'fontsize', 16)
